@@ -145,7 +145,7 @@ powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\fix-network-cn.ps1
 
 ### 7. 可选：刷新率 60 / 90 Hz
 
-设置 → 显示里没有刷新率开关（GSI 限制），用脚本设置：
+设置 → 显示里没有刷新率开关（GSI 限制）。`gigax_tweaks` 模块已默认在开机后**强制 90 Hz**；下面的脚本用于临时切换或改 60 Hz。
 
 ```powershell
 # 固定 90 Hz
@@ -221,7 +221,7 @@ gsi-a16/
 | WiFi | 已连接，无“无法访问互联网” |
 | 蓝牙 | ON |
 | 相机 | 2 个摄像头，Camera2 可拍照 |
-| 刷新率 | 支持 60 / 90 Hz；默认 90 Hz；脚本可切换 |
+| 刷新率 | 支持 60 / 90 Hz；默认 90 Hz；`gigax_tweaks` 开机强制 90 Hz；脚本可临时切换 |
 
 ---
 

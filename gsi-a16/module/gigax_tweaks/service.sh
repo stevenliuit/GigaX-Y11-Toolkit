@@ -11,6 +11,14 @@ while [ "$(getprop sys.boot_completed)" != "1" ] && [ "$i" -lt 150 ]; do
 done
 sleep 5
 
+# User choice: force 90 Hz on every boot.
+# If you want 60 Hz permanently, change these three values to 60
+# (or disable this block / the module) and reboot.
+settings put system peak_refresh_rate 90
+settings put system min_refresh_rate 90
+settings put system user_refresh_rate 90
+echo "refresh_rate max=$(settings get system peak_refresh_rate) min=$(settings get system min_refresh_rate) user=$(settings get system user_refresh_rate)"
+
 TARGET=8589934592
 cur=$(cat /sys/block/zram0/disksize 2>/dev/null)
 echo "zram before: $cur"

@@ -77,7 +77,37 @@ powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\set-refresh-rate.ps1 
 
 不带 `-Execute` 只打印计划。
 
-## 5. 验证
+## 5. 固化 90 Hz（Magisk 模块）
+
+`gigax_tweaks` 模块的 `service.sh` 在 `sys.boot_completed=1` 后执行：
+
+```sh
+settings put system peak_refresh_rate 90
+settings put system min_refresh_rate 90
+settings put system user_refresh_rate 90
+```
+
+所以**每次开机都会强制 90 Hz**，即使之前手动改成 60，重启后也会回到 90。
+
+安装/更新模块：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\install-module.ps1 -Execute
+```
+
+验证：
+
+```bash
+adb shell su -c 'tail -20 /cache/gigax_tweaks.log'
+# 应看到 refresh_rate max=90 min=90 user=90
+
+adb shell dumpsys display | grep -E 'mActiveModeId=|mActiveSfDisplayMode=' | head -2
+# mActiveModeId=2, vsyncRate=90.0
+```
+
+如果你想**永久 60 Hz**：把 `gsi-a16/module/gigax_tweaks/service.sh` 里这三个 `90` 改成 `60`，重新安装模块并重启；或者直接停用 `gigax_tweaks` 模块（但会同时失去 zram/手势/电话修复）。
+
+## 6. 验证
 
 ```bash
 adb shell dumpsys display | grep -E 'mActiveModeId=|mActiveSfDisplayMode=' | head -2
@@ -100,7 +130,7 @@ mActiveModeId=1
 mActiveSfDisplayMode=DisplayMode{... vsyncRate=60.0 ...}
 ```
 
-## 6. 想要 UI 开关？
+## 7. 想要 UI 开关？
 
 GSI 设置里没有，可以用：
 
@@ -109,7 +139,7 @@ GSI 设置里没有，可以用：
 
 本项目只提供 adb 脚本；不额外塞一个常驻 App，避免增加变量。
 
-## 7. 建议
+## 8. 建议
 
 - 90 Hz 更顺滑，但更耗电；
 - 60 Hz 更省电；
