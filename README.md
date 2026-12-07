@@ -83,6 +83,30 @@ GigaX-Y11-Toolkit/
 
 ---
 
+## Screenshots
+
+### Bootloader unlock / 解锁效果
+
+After the unlock the Unisoc LK shows its unlock notice on every boot:
+`LOCK FLAG IS : UNLOCK!!!` + `SKIP VERIFY` + the standard `corrupt` warning
+for the unlocked (orange) state. On this platform that warning does **not**
+block booting — the phone continues into Android. Pressing POWER skips the
+short countdown.
+
+| Boot notice on the phone | Close-up of the notice |
+|---|---|
+| ![Bootloader unlocked - boot notice](docs/img/unlock-bootloader-warning.jpg) | ![Unlock info text](docs/img/unlock-bootloader-info.jpg) |
+
+### Root (Magisk)
+
+Magisk 31.1 running on the stock Android 15 system: the Superuser tab shows
+`Shell (com.android.shell)` granted — root is active right after flashing
+`images\magisk_patched_init_boot.img` via fastbootd.
+
+![Magisk superuser tab - Shell granted](docs/img/root-magisk-superuser.jpg)
+
+---
+
 ## 1. Backup (BROM download mode)
 
 ```

@@ -56,6 +56,28 @@ GigaX-Y11-Toolkit/
 
 ---
 
+## 效果图
+
+### 解锁 Bootloader / Unlock
+
+解锁完成后，Unisoc LK 每次开机会显示解锁提示：
+`LOCK FLAG IS : UNLOCK!!!` + `SKIP VERIFY` + 解锁（orange）状态的标准
+`corrupt` 警告。该警告**不阻挡启动**，手机会继续进入 Android；按电源键可跳过倒计时。
+
+| 手机开机提示 | 提示文字特写 |
+|---|---|
+| ![解锁后的开机提示](docs/img/unlock-bootloader-warning.jpg) | ![解锁提示文字](docs/img/unlock-bootloader-info.jpg) |
+
+### Root（Magisk）
+
+原厂 Android 15 系统上运行 Magisk 31.1：超级用户页显示
+`Shell (com.android.shell)` 已授权 —— 用 fastbootd 刷入
+`images\magisk_patched_init_boot.img` 后 root 立即生效。
+
+![Magisk 超级用户 - Shell 已授权](docs/img/root-magisk-superuser.jpg)
+
+---
+
 ## 1. 备份（BROM 下载模式）
 
 ```
