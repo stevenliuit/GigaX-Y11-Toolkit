@@ -1,0 +1,9 @@
+# Keep Android shell scripts LF even on Windows checkouts.
+*.sh            text eol=lf
+*.prop          text eol=lf
+*.md            text eol=lf
+*.txt           text eol=lf
+fstab.enableswap text eol=lf
+
+# PowerShell scripts are fine with CRLF, but LF also works.
+*.ps1           text

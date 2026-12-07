@@ -1,0 +1,3 @@
+qemu.hw.mainkeys=0
+ro.telephony.sim_slots.count=2
+ro.telephony.phone_count=2

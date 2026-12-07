@@ -7,6 +7,7 @@
 所有流程均于 2026-12-06/07 在真机上验证通过。
 英文主文档：**[README.md](README.md)**。命令速查：**[docs/COMMANDS.md](docs/COMMANDS.md)**。
 
+**Android 16 GSI / AVB 重签 / Magisk Root 指南：** **[gsi-a16/README.md](gsi-a16/README.md)**
 ---
 
 ## ⚠️ 免责声明

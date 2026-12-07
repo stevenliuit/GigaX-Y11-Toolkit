@@ -8,6 +8,8 @@ Everything here was verified working on a real device on 2026-12-06/07.
 Chinese documentation: **[README_zh.md](README_zh.md)**.
 Quick command reference: **[docs/COMMANDS.md](docs/COMMANDS.md)**.
 
+**Android 16 GSI / AVB re-sign / Magisk root guide:** **[gsi-a16/README.md](gsi-a16/README.md)**
+
 ---
 
 ## ⚠️ Disclaimer

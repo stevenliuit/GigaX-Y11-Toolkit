@@ -1,0 +1,8 @@
+# downloaded / generated (root only; prebuilt/ is tracked)
+/system-td-arm64-vanilla.img
+/system-td-arm64-vanilla.img.xz
+/vbmeta_system_td_a16_r0.img
+/product_empty.img
+/gigax_tweaks.zip
+/keys/*.pem
+*.log
