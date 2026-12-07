@@ -157,3 +157,17 @@ phone_count=2
 zram before: 0
 zram after: 8589934592
 ```
+
+## 12. 刷新率
+
+```bash
+adb shell dumpsys display | grep -E 'mActiveModeId=|mActiveSfDisplayMode=' | head -2
+adb shell settings get system peak_refresh_rate
+adb shell settings get system min_refresh_rate
+adb shell settings get system user_refresh_rate
+```
+
+- 90 Hz：`mActiveModeId=2`，`vsyncRate=90.0`
+- 60 Hz：`mActiveModeId=1`，`vsyncRate=60.0`
+
+切换：`scripts\set-refresh-rate.ps1 -Rate 90 -Execute` / `-Rate 60` / `-Rate 90 -Adaptive`。

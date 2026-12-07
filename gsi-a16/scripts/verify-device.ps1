@@ -53,6 +53,11 @@ Sh "cmd wifi status | grep -E 'Wifi is|SSID' | head -3"
 Sh 'date'
 Sh 'ping -c 2 223.5.5.5'
 
+Section 'Refresh rate'
+Sh "dumpsys display | grep -E 'mActiveModeId=|mActiveSfDisplayMode=' | head -2"
+Sh 'settings get system peak_refresh_rate'
+Sh 'settings get system min_refresh_rate'
+
 Section 'Bluetooth / camera'
 Sh "dumpsys bluetooth_manager | grep -E '^  state:|address:' | head -3"
 Write-Host "> dumpsys media.camera | Number of camera devices" -ForegroundColor DarkGray

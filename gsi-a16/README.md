@@ -37,6 +37,7 @@
 - [docs/03-root.md](docs/03-root.md) — Magisk init_boot、PHH su 冲突、模块 overlay、App 授权
 - [docs/04-troubleshooting.md](docs/04-troubleshooting.md) — safe mode、电话崩溃、zram、WiFi、恢复
 - [docs/05-verify.md](docs/05-verify.md) — 验证命令与预期输出
+- [docs/06-refresh-rate.md](docs/06-refresh-rate.md) — 60/90 Hz 刷新率设置
 
 ---
 
@@ -142,6 +143,23 @@ powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\fix-network-cn.ps1
 
 > 切换 WiFi 后如果没自动重连，在设置里点一下已保存的网络即可。
 
+### 7. 可选：刷新率 60 / 90 Hz
+
+设置 → 显示里没有刷新率开关（GSI 限制），用脚本设置：
+
+```powershell
+# 固定 90 Hz
+powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\set-refresh-rate.ps1 -Rate 90 -Execute
+
+# 固定 60 Hz（省电）
+powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\set-refresh-rate.ps1 -Rate 60 -Execute
+
+# 自适应 60–90 Hz
+powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\set-refresh-rate.ps1 -Rate 90 -Adaptive -Execute
+```
+
+详见 [docs/06-refresh-rate.md](docs/06-refresh-rate.md)。
+
 ---
 
 ## 四、文件结构
@@ -154,13 +172,15 @@ gsi-a16/
 │   ├── 02-gsi.md                 GSI 下载、vbmeta_system、刷入
 │   ├── 03-root.md                Magisk init_boot、PHH su 冲突、模块
 │   ├── 04-troubleshooting.md     safe mode、电话、zram、WiFi、恢复
-│   └── 05-verify.md              验证命令
+│   ├── 05-verify.md              验证命令
+│   └── 06-refresh-rate.md        60 / 90 Hz 刷新率
 ├── scripts/
 │   ├── prepare-gsi.ps1           下载/校验/解压/生成 vbmeta_system
 │   ├── flash-gsi.ps1             Test / Full / Restore
 │   ├── install-module.ps1        打包并安装 gigax_tweaks
 │   ├── fix-network-cn.ps1        国内 captive portal / NTP / DNS
 │   ├── verify-device.ps1         只读检查
+│   ├── set-refresh-rate.ps1      60 / 90 Hz 刷新率
 │   └── fetch-avb-keys.ps1        下载 TomKing062 AVB key
 ├── module/gigax_tweaks/          Magisk 模块源码
 │   ├── module.prop
@@ -201,6 +221,7 @@ gsi-a16/
 | WiFi | 已连接，无“无法访问互联网” |
 | 蓝牙 | ON |
 | 相机 | 2 个摄像头，Camera2 可拍照 |
+| 刷新率 | 支持 60 / 90 Hz；默认 90 Hz；脚本可切换 |
 
 ---
 

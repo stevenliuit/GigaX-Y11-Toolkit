@@ -37,6 +37,7 @@ Detailed Chinese docs:
 - [docs/03-root.md](docs/03-root.md) — Magisk init_boot, PHH su conflict, module overlay
 - [docs/04-troubleshooting.md](docs/04-troubleshooting.md) — safe mode, telephony, zram, Wi-Fi, restore
 - [docs/05-verify.md](docs/05-verify.md) — verification commands
+- [docs/06-refresh-rate.md](docs/06-refresh-rate.md) — 60/90 Hz refresh rate
 
 ---
 
@@ -113,6 +114,23 @@ powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\fix-network-cn.ps1
 
 Sets `captive_portal_mode=0`, a Huawei captive-portal URL, `ntp.aliyun.com`, `private_dns_mode=off`, and `Asia/Shanghai`.
 
+### 3.7 Optional: refresh rate (60 / 90 Hz)
+
+The GSI Settings app has no refresh-rate toggle. Use the script:
+
+```powershell
+# fixed 90 Hz
+powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\set-refresh-rate.ps1 -Rate 90 -Execute
+
+# fixed 60 Hz (battery saver)
+powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\set-refresh-rate.ps1 -Rate 60 -Execute
+
+# adaptive 60–90 Hz
+powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\set-refresh-rate.ps1 -Rate 90 -Adaptive -Execute
+```
+
+See [docs/06-refresh-rate.md](docs/06-refresh-rate.md).
+
 ---
 
 ## 4. File layout
@@ -149,6 +167,7 @@ gsi-a16/
 | Wi-Fi | connected, no "no internet" warning |
 | Bluetooth | ON |
 | Camera | 2 cameras, Camera2 can capture |
+| Refresh rate | 60/90 Hz supported; default 90 Hz; script can switch |
 
 ### Screenshots (after the GSI install)
 
