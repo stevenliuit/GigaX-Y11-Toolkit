@@ -202,7 +202,18 @@ gsi-a16/
 
 ---
 
-## 六、恢复
+## 六、截图（刷入 Android 16 GSI 后）
+
+| | |
+|---|---|
+| ![Android 16 系统信息](images/android16/android-info.png) | ![设置中的系统信息](images/android16/android-info-settings.png) |
+| ![设置中的系统信息 2](images/android16/android-info-settings-2.png) | ![Magisk root](images/android16/android-maskroot.png) |
+
+> 实机截图：TrebleDroid AOSP 16 arm64 vanilla，Magisk 31.1，53 GB `/data`。
+
+---
+
+## 七、恢复
 
 ### 只恢复 vbmeta_system
 
@@ -225,7 +236,7 @@ powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\flash-gsi.ps1 -Mode R
 
 ---
 
-## 七、Credits / 来源
+## 八、Credits / 来源
 
 - **TomKing062** — Unisoc 解锁（CVE-2022-38694）与公开的 AVB `rsa4096` 签名 key：
   - https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader
@@ -243,7 +254,7 @@ powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\flash-gsi.ps1 -Mode R
 
 ---
 
-## 八、License / 注意
+## 九、License / 注意
 
 - 本仓库的文档和脚本：MIT（除非文件头另有说明）。
 - `tools/avbtool.py` 来自 AOSP，Apache-2.0。
