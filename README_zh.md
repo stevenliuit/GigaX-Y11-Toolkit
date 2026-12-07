@@ -5,9 +5,15 @@
 完整工具、脚本与文档。
 
 所有流程均于 2026-12-06/07 在真机上验证通过。
-英文主文档：**[README.md](README.md)**。命令速查：**[docs/COMMANDS.md](docs/COMMANDS.md)**。
 
-**Android 16 GSI / AVB 重签 / Magisk Root 指南：** **[gsi-a16/README.md](gsi-a16/README.md)**
+## 文档导航
+
+| 文档 | English | 中文 |
+|---|---|---|
+| 备份 / 解锁 / Root 工具包 | [README.md](README.md) | [README_zh.md](README_zh.md) |
+| Android 16 GSI / AVB 重签 / Magisk Root | [gsi-a16/README.en.md](gsi-a16/README.en.md) | [gsi-a16/README.md](gsi-a16/README.md) |
+| 命令速查 | [docs/COMMANDS.md](docs/COMMANDS.md) | [docs/COMMANDS.md](docs/COMMANDS.md) |
+
 ---
 
 ## ⚠️ 免责声明

@@ -1,5 +1,7 @@
 # GigaX Y11 — Android 16 GSI / AVB 重签 / Magisk Root
 
+**中文** | [English](README.en.md)
+
 > 设备：**GigaX Y11**（Unisoc SC9863A，`s9863a1h10_go`，原厂 Android 15，A/B + 动态分区，`super` 4100 MB）
 > 状态：**2026-12-07 真机验证通过**
 > 结果：TrebleDroid AOSP 16 arm64 vanilla GSI，`/data` 53 GB，Magisk 31.1，手势导航，8 GB zram，DSDS 电话修复，蓝牙/相机/WiFi 正常。
