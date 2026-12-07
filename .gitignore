@@ -1,0 +1,10 @@
+﻿# runtime / generated
+work/
+logs/
+backup_*/
+*.log
+tools/Log/
+
+# windows
+Thumbs.db
+desktop.ini
