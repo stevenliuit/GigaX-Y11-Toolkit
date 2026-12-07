@@ -160,6 +160,8 @@ zram after: 8589934592
 
 ## 12. 刷新率
 
+设置 → 显示 → 其他显示控件 → **流畅画面**：开 = 90 Hz，关 = 60 Hz（由 `gigax_tweaks` 的 RRO 显示）。
+
 ```bash
 adb shell dumpsys display | grep -E 'mActiveModeId=|mActiveSfDisplayMode=' | head -2
 adb shell settings get system peak_refresh_rate

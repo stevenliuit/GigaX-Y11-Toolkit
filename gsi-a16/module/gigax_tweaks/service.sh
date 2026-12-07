@@ -11,13 +11,26 @@ while [ "$(getprop sys.boot_completed)" != "1" ] && [ "$i" -lt 150 ]; do
 done
 sleep 5
 
-# User choice: force 90 Hz on every boot.
-# If you want 60 Hz permanently, change these three values to 60
-# (or disable this block / the module) and reboot.
-settings put system peak_refresh_rate 90
-settings put system min_refresh_rate 90
-settings put system user_refresh_rate 90
-echo "refresh_rate max=$(settings get system peak_refresh_rate) min=$(settings get system min_refresh_rate) user=$(settings get system user_refresh_rate)"
+# Settings -> Display -> "Smooth display" (流畅画面) switch.
+# The RRO is signed with the AOSP platform key so it can target com.android.settings.
+MODDIR=/data/adb/modules/gigax_tweaks
+RRO=$MODDIR/files/GigaXSmoothDisplay.apk
+if [ -f "$RRO" ]; then
+    if ! pm list packages | grep -q '^package:com.gigax.smoothdisplay$'; then
+        pm install -r "$RRO"
+    fi
+    cmd overlay enable --user 0 com.gigax.smoothdisplay
+    echo "smooth_display: $(cmd overlay list | grep com.gigax.smoothdisplay)"
+fi
+
+# One-time migration from the old forced-90 block: clear min/user so the
+# Settings "Smooth display" switch controls the peak rate.
+if [ ! -f /data/adb/gigax_refresh_migrated ]; then
+    settings delete system min_refresh_rate
+    settings delete system user_refresh_rate
+    touch /data/adb/gigax_refresh_migrated
+fi
+echo "refresh_rate peak=$(settings get system peak_refresh_rate) min=$(settings get system min_refresh_rate) user=$(settings get system user_refresh_rate)"
 
 TARGET=8589934592
 cur=$(cat /sys/block/zram0/disksize 2>/dev/null)

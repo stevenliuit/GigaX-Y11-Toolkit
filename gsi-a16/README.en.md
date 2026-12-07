@@ -116,7 +116,7 @@ Sets `captive_portal_mode=0`, a Huawei captive-portal URL, `ntp.aliyun.com`, `pr
 
 ### 3.7 Optional: refresh rate (60 / 90 Hz)
 
-The GSI Settings app has no refresh-rate toggle. The `gigax_tweaks` module now forces **90 Hz on every boot**; use the script for temporary changes or 60 Hz:
+`gigax_tweaks` adds the AOSP **Smooth display** switch to **Settings → Display → Other display controls**: on = 90 Hz, off = 60 Hz. The script is for fixed min=max or temporary changes:
 
 ```powershell
 # fixed 90 Hz
@@ -143,6 +143,7 @@ gsi-a16/
 ├── module/gigax_tweaks/           Magisk module source
 ├── prebuilt/                      vbmeta images + empty ext4 (gzip)
 ├── tools/avbtool.py               AOSP avbtool
+├── rro/                           Settings Smooth display RRO source
 └── keys/                          key source/hash (private key fetched, not committed)
 ```
 
@@ -167,7 +168,7 @@ gsi-a16/
 | Wi-Fi | connected, no "no internet" warning |
 | Bluetooth | ON |
 | Camera | 2 cameras, Camera2 can capture |
-| Refresh rate | 60/90 Hz supported; default 90 Hz; `gigax_tweaks` forces 90 Hz on boot; script switches temporarily |
+| Refresh rate | 60/90 Hz supported; default 90 Hz; Settings → Display → Smooth display (on 90/off 60); script can force min=max |
 
 ### Screenshots (after the GSI install)
 

@@ -21,13 +21,23 @@ if (-not (Test-Path (Join-Path $ModuleDir 'module.prop'))) {
 
 Write-Host "=== Build gigax_tweaks.zip ===" -ForegroundColor Yellow
 if (Test-Path $ZipPath) { Remove-Item $ZipPath -Force }
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory(
-    $ModuleDir,
-    $ZipPath,
-    [System.IO.Compression.CompressionLevel]::Optimal,
-    $false
-)
+# Do NOT use ZipFile.CreateFromDirectory on Windows PowerShell: .NET Framework
+# writes entry names with backslashes, which Magisk extracts as literal file
+# names instead of directories. Add entries with forward slashes explicitly.
+$zip = [System.IO.Compression.ZipFile]::Open($ZipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem -Path $ModuleDir -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($ModuleDir.Length).TrimStart('\', '/').Replace('\', '/')
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+            $zip, $_.FullName, $rel,
+            [System.IO.Compression.CompressionLevel]::Optimal
+        ) | Out-Null
+    }
+} finally {
+    $zip.Dispose()
+}
 Write-Host "[OK] $ZipPath" -ForegroundColor Green
 Get-Item $ZipPath | Select-Object Length
 

@@ -1,6 +1,6 @@
 id=gigax_tweaks
 name=GigaX Y11 Tweaks
-version=1.2
-versionCode=3
+version=1.3
+versionCode=4
 author=Steven / opencode
-description=Magisk su overlay + force 90Hz + 8GB zram + gestures + DSDS telephony + vendor fstab
+description=Magisk su overlay + Settings Smooth display 60/90Hz + 8GB zram + gestures + DSDS telephony + vendor fstab

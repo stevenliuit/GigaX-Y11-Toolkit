@@ -145,7 +145,7 @@ powershell -ExecutionPolicy Bypass -File .\gsi-a16\scripts\fix-network-cn.ps1
 
 ### 7. 可选：刷新率 60 / 90 Hz
 
-设置 → 显示里没有刷新率开关（GSI 限制）。`gigax_tweaks` 模块已默认在开机后**强制 90 Hz**；下面的脚本用于临时切换或改 60 Hz。
+`gigax_tweaks` 已通过 RRO 把 AOSP 的 **「流畅画面」** 开关加到 **设置 → 显示 → 其他显示控件**：开 = 90 Hz，关 = 60 Hz。脚本用于强制 min=max 或临时切换。
 
 ```powershell
 # 固定 90 Hz
@@ -187,8 +187,11 @@ gsi-a16/
 │   ├── customize.sh              安装时复制 Magisk 二进制
 │   ├── post-fs-data.sh
 │   ├── service.sh
+│   ├── uninstall.sh
 │   ├── system.prop
+│   ├── files/GigaXSmoothDisplay.apk   Settings「流畅画面」RRO
 │   └── vendor/etc/fstab.enableswap
+├── rro/                           RRO 源码（Settings 刷新率开关）
 ├── prebuilt/
 │   ├── vbmeta_system_td_a16_r0.img
 │   ├── test_vbmeta_system_tk_padded.img
@@ -221,7 +224,7 @@ gsi-a16/
 | WiFi | 已连接，无“无法访问互联网” |
 | 蓝牙 | ON |
 | 相机 | 2 个摄像头，Camera2 可拍照 |
-| 刷新率 | 支持 60 / 90 Hz；默认 90 Hz；`gigax_tweaks` 开机强制 90 Hz；脚本可临时切换 |
+| 刷新率 | 支持 60 / 90 Hz；默认 90 Hz；设置 → 显示 → 其他显示控件 → 流畅画面（开 90 / 关 60）；脚本可强制 min=max |
 
 ---
 
