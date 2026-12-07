@@ -224,6 +224,7 @@ gsi-a16/
 | WiFi | 已连接，无“无法访问互联网” |
 | 蓝牙 | ON |
 | 相机 | 2 个摄像头，Camera2 可拍照 |
+| WebView | 已选中 `com.android.webview`；WebView Shell 可打开，首页搜索恢复 |
 | 刷新率 | 支持 60 / 90 Hz；默认 90 Hz；设置 → 显示 → 其他显示控件 → 流畅画面（开 90 / 关 60）；脚本可强制 min=max |
 
 ---

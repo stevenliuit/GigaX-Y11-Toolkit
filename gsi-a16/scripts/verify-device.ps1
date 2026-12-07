@@ -59,6 +59,10 @@ Sh 'settings get system peak_refresh_rate'
 Sh 'settings get system min_refresh_rate'
 Sh 'cmd overlay list | grep com.gigax.smoothdisplay'
 
+Section 'WebView'
+Sh "dumpsys webviewupdate | head -8"
+Sh 'settings get global webview_provider'
+
 Section 'Bluetooth / camera'
 Sh "dumpsys bluetooth_manager | grep -E '^  state:|address:' | head -3"
 Write-Host "> dumpsys media.camera | Number of camera devices" -ForegroundColor DarkGray

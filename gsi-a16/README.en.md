@@ -168,6 +168,7 @@ gsi-a16/
 | Wi-Fi | connected, no "no internet" warning |
 | Bluetooth | ON |
 | Camera | 2 cameras, Camera2 can capture |
+| WebView | `com.android.webview` selected; WebView Shell and home search work |
 | Refresh rate | 60/90 Hz supported; default 90 Hz; Settings → Display → Smooth display (on 90/off 60); script can force min=max |
 
 ### Screenshots (after the GSI install)

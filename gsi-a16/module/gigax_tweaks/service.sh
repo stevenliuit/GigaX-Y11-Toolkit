@@ -11,6 +11,13 @@ while [ "$(getprop sys.boot_completed)" != "1" ] && [ "$i" -lt 150 ]; do
 done
 sleep 5
 
+# The GSI ships com.android.webview but does not select a provider by default.
+# WebView Shell and the launcher search crash with "No WebView installed".
+if [ "$(settings get global webview_provider)" != "com.android.webview" ]; then
+    cmd webviewupdate set-webview-implementation com.android.webview
+fi
+echo "webview_provider=$(settings get global webview_provider)"
+
 # Settings -> Display -> "Smooth display" (流畅画面) switch.
 # The RRO is signed with the AOSP platform key so it can target com.android.settings.
 MODDIR=/data/adb/modules/gigax_tweaks

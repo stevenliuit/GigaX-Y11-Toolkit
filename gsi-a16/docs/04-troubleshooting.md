@@ -288,3 +288,64 @@ fastboot flash init_boot_b backup\dump\init_boot_b
 ```
 
 fastbootd 进不去 → BROM / `spd_dump`。备份在 `backup\dump`，不要只留在电脑上，另外存一份。
+
+## 9. WebView Shell / 首页搜索打不开
+
+### 现象
+
+- 应用列表里的 **WebView Shell**（`org.chromium.webview_shell`）一打开就闪退；
+- 桌面/首页搜索没有结果，或搜索应用崩溃；
+- `logcat` 里出现：
+
+```
+android.webkit.WebViewFactory$MissingWebViewPackageException:
+Failed to load WebView provider: No WebView installed
+```
+
+### 原因
+
+GSI 里有 `com.android.webview`，但 `WebViewUpdateService` 没有选中任何 provider：
+
+```
+adb shell dumpsys webviewupdate
+# Current WebView package is null
+# Preferred WebView package: none
+```
+
+所以任何用 WebView 的 App（WebView Shell、launcher 搜索、部分浏览器/内嵌网页）都会报 “No WebView installed”。
+
+### 修复
+
+```bash
+adb shell cmd webviewupdate set-webview-implementation com.android.webview
+```
+
+或者：
+
+```bash
+adb shell settings put global webview_provider com.android.webview
+```
+
+检查：
+
+```bash
+adb shell dumpsys webviewupdate | head -8
+# Current WebView package (name, version):
+#   (com.android.webview, 133.0.6943.137)
+
+adb shell settings get global webview_provider
+# com.android.webview
+```
+
+然后再打开 WebView Shell，应该能正常加载页面。
+
+`gigax_tweaks` v1.4 的 `service.sh` 会在开机后自动执行这个检查并选中 `com.android.webview`，日志：
+
+```bash
+adb shell su -c 'grep webview_provider /cache/gigax_tweaks.log | tail -3'
+```
+
+### 注意
+
+如果 `com.android.webview` 不存在，需要先安装一个 WebView provider（Google WebView / Bromite / Mulch 等），并确保它被 `WebViewUpdateService` 识别。
+

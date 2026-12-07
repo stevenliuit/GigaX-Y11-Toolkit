@@ -173,3 +173,25 @@ adb shell settings get system user_refresh_rate
 - 60 Hz：`mActiveModeId=1`，`vsyncRate=60.0`
 
 切换：`scripts\set-refresh-rate.ps1 -Rate 90 -Execute` / `-Rate 60` / `-Rate 90 -Adaptive`。
+
+## 13. WebView
+
+```bash
+adb shell dumpsys webviewupdate | head -8
+adb shell settings get global webview_provider
+```
+
+期望：
+
+```
+Current WebView package (name, version): (com.android.webview, 133.0.6943.137)
+Preferred WebView package: (com.android.webview, 133.0.6943.137)
+com.android.webview
+```
+
+打开 WebView Shell（`org.chromium.webview_shell`）不应再出现：
+
+```
+MissingWebViewPackageException: No WebView installed
+```
+
